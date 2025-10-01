@@ -1,0 +1,498 @@
+\documentclass[../main]{subfiles}
+\begin{document}
+\chapter{Introduction}
+The journal of studying probability theory begins with some cliche. Sometimes, it's okay to do something boring.
+\section{Elementary Probability}
+A probability measure is a function $\bP$ from subsets of a set $\Omega$ (sample space) to $[0,1]$ with properties \begin{enumerate}
+    \item $\bP(\Omega) = 1$
+    \item $\bP(A\cup B)=\bP(A)+\bP(B)$ whenever $A$ and $B$ are disjoint, i.e. $A\cap B=\emptyset.$
+\end{enumerate}
+\begin{pbox}{An example}
+    Modelling roll of a fair die $\Omega = \{1,2,\dots,6\}.$
+    \newline
+    Let $\bP(\{1\}) = \dots = \bP(\{6\})=\frac{1}{6}.$ We can get the probability of other subsets by addition.
+\end{pbox}
+
+Here is an example that is not-so-elementary.
+\begin{pbox}{Tossing coin}
+    Toss a fair coin, we are interested in the number of tosses until we get the first head.
+    \newline
+    A natural way of modelling this is by letting $\Omega = \{1,2,3,\dots\}$
+    \begin{itemize}
+        \item $\bP(\{1\})=\frac{1}{2}$
+        \item $\bP(\{2\})=\frac{1}{4}$
+        \item $\bP(n)=\frac{1}{2}^n$
+    \end{itemize}
+    \[
+    \bP(\text{takes odd \# tosses to see frist head}) = \frac{1}{2} + \frac{1}{8} +\frac{1}{32}+\dots
+    \]
+    What justifies this calculation? We need \textbf{countable} additivity, i.e. If $A_1,A_2,\dots$ are such that $A_i\cap A_j=\emptyset$ for $i\neq j$, then \[
+    \bP(\bigcup_{i=1}^{\infty} A_i)=\sum_{i=1}^\infty \bP(A_i).
+    \]
+\end{pbox}
+\section{Problem with Uncountable Additivity}
+So far, we have been able to calculate arbitrary subset of $\Omega$. However, it was a big shock to mathematicians when they discovered that there was problem with that when $\Omega$ is uncountable.
+\begin{pbox}{Vitali Set}
+We can't always build natural probability measures that assign a probability to \textit{every} subset of an uncountable.
+\begin{itemize}
+    \item $\Omega=$ circle of radius $1$. (Circumference $2\pi$)
+    \item Say $\omega', \omega''$ belong to the same family if it is possible to go from one to the other taking steps of unit length (unit length is defined by one radian away). This is an equivalence relation.
+    \item The circle is partitioned into disjoint families.
+    \item Each family is a countable dense subset of $\Omega$.
+\end{itemize}
+Now let's consider a probability measure on the circle.
+\begin{enumerate}
+    \item Suppose we can define a probability measure $\bP$ on all subsets of $\Omega$ such that the probability of an interval is proportional to its length. (The idea of uniform probability measure on the circle.)
+    \item For each family, pick a point in the family to be the head of the family. 
+    \item Set $A=\{\omega \in \Omega: \text{$\omega$ is the head of the family.}\}$
+    \item What is $\bP(A)$? Well, it turns out that the supposition that we can define such a probability measure must be false.
+    \item To see that, let \[
+    B_i= \{\omega\in\Omega:\text{$\omega$ is $i$ units counter-clockwise from the head of its family}\}
+    \] and let 
+    \[
+    C_i= \{\omega\in\Omega:\text{$\omega$ is $i$ units clockwise from the head of its family}\}
+    \]
+    \begin{remark*}
+        We need to make uncountable choices to pick the heads. This is a set theory problem. We actually need to appeal to the axiom of choice.
+    \end{remark*}
+    \item Next, note that $\bP$ is rotation invariant so $\bP(A)=\bP(B_i=) =\bP(C_i)$ for all $i$. Note that $A, B_1,B_2,\dots,C_1,C_2,\dots$ pairwise disjoint, because $2\pi$ is irrational. For $B_i$ and $C_j$ to overlap, then somehow we need $i+j=0\mod 2\pi$ which is impossible.
+    \item Then \[
+    1=\bP(\Omega)=\bP(A\cup B_1\cup B_2\cup \dots \cup C_1\cup C_2\cup \dots),
+    \] which is impossible.
+\end{enumerate}
+\begin{remark*}
+    There's actually a deep theorem saying that there exists no probability measure on the circle that assigns zero probability to each point.
+\end{remark*}
+\end{pbox}
+To remedy this, we realize that we can only assign a probability to some subsets of the sample space.
+
+Sometimes, people describe this phenomenon as: \textit{we don't always have complete information about the world.} By this, they mean there may be some events to which we cannot assign probabilities.
+\chapter{Sigma-Fields and Measures}
+\section{Sigma-Fields}
+With the example of Vitali circle in mind, we have to restrict the definition of probability measures to a subset of the power set of the sample space. This brings us to the definition of sigma-field, a space with properties needed for our theory to work.
+\begin{gbox}{$\sigma$-field}
+    Define a $\sigma$-algebera or $\sigma$-field in $\Omega$ as a nonempty collection $\F$ of subsets of $\Omega$ such that if $E_1,E_2,\dots \in \F$, then so are $E^C$ and $\bigcup_k E_k$ (and so is $\bigcap_k E_k$ by de Morgan)
+    \begin{itemize}
+        \item Additionally, $\Omega\in \F$
+        \item A sigma-field is also called a field, or sigma-algebra.
+    \end{itemize}
+\end{gbox}
+% \begin{itemize}
+%     \item Define a $\sigma$-algebera or $\sigma$-field in $\Omega$ as a nonempty collection $\A$ of subsets of $\Omega$ such that if $A_1,A_2,\dots \in \A$, then also $A^C$ and $\bigcup_k A_k$ (and so $\bigcap_k A_k$ by de Morgan)
+% \end{itemize}
+% Here are some remarks about $\sigma$-fields
+% \begin{itemize}
+%     \item The smallest $\sigma$-field is the trivial field $\{\emptyset, \Omega\}$
+%     \item $(\Omega, \A)$ is called a measurable space.
+%     \item For any class of $\sigma$-field, the intersection is also a $\sigma$-field. Will take a set-theoretic proof.
+% \end{itemize}
+% \begin{itemize}
+%     \item A class $\C$ of subsets of some space $\Omega$ is called a $\pi$-system if it is closed under finite intersections.
+%     \item A class $\D$ is a $\lambda$-system if it contains $\Omega$ and is closed under proper differences and increasing limits. This it requires that $\Omega\in \D$, that $A,B\in \D$ with $A\subset B$ implies $A-B\in \D$ and that $A_1,A_2,\dots\in \D$, then the union of them is also in $\D$
+% \end{itemize}
+% Here is a theorem 
+% \begin{bbox}{{Monotone class Theorem, Sierpinski}}
+%     Let $\C$ be a $\pi$ system and $\D$ a $\lambda$-system i nsome space $\Omega$ such that $\C\subset \D$. Then $\sigma(C)\subset \D$
+% \end{bbox}
+\begin{pbox}{Examples of Sigma-Fields}
+    The following spaces are sigma-fields and it's easy to very this claim. \begin{itemize}
+        \item The power set: \[
+        \F = 2^{\Omega}
+        \]
+        \item The trivial sigma-field: \[
+        \F = \{\emptyset, \Omega\}
+        \]
+        \item \[
+        \Omega = \{1,2,3\} \quad \F=\{\emptyset, \{1\}, \{2,3\},\Omega\}
+        \]
+        \item \[
+        \F = \{B\subset \Omega: \text{$B$ is countable or $B^C$ is countable.}\}
+        \]
+    \end{itemize}
+\end{pbox}
+Following lemma shows a nice property of sigma-field. \begin{bbox}{Lemma: Intersection of sigma-fields is a sigma-field}
+    If $I$ is any index set and $\{\F_i: i\in I\}$ are $\sigma$-fields over $\Omega$, then $\bigcap_{i\in I}\F_i$ is a $\sigma$-field. 
+    \begin{proof}
+        \begin{enumerate}
+            \item $\Omega$: Each $\F_i$ has $\Omega$.
+            \item Closed under complement: If $E\in \bigcup_i \F_i$, then $E\in \F_i$ for all $i$. Then $E^C\in \F_i$ for all i.
+            \item Closed under countable union: Similar argument.
+        \end{enumerate}
+    \end{proof}
+\end{bbox}
+Now, we naturally have the following proposition. Isn't it reminiscent of topology? (In case you are not sure, it is.)
+\begin{bbox}{Proposition:Uniquely generated minimal sigma-field}
+    Let $\F \subset 2^{\Omega}$ be any collection of subsets of $\Omega$. There is a unique smallest $\sigma$-field $\sigma(\F)$ that contains $\F$.
+    \begin{itemize}
+        \item It is called the $\sigma$-field generated by $\F$.
+    \end{itemize}
+    \begin{proof}
+        \[
+        \sigma(\F) = \bigcap\{\A:\text{$\A$ is a $\sigma$-field over $\Omega$ such that $F\subset \A$}\}.
+        \]
+    \end{proof}
+\end{bbox}
+Here's another proposition that will be useful. 
+\begin{bbox}{Lemma: condition for generators to be the same}
+    Let $\F_1,\F_2\subset 2^\Omega$. Then \[
+    \sigma(\F_1) = \sigma(\F_2) 
+    \] if and only if \[
+    \F_1 \subset \sigma(\F_2) \quad \& \quad \F_2 \subset \sigma(F_1)
+    \]
+    \begin{proof}
+        Well \begin{itemize}
+            \item Suppose $\sigma(\F_1) = \sigma(\F_2)$, then \[
+            \F_i \subset \sigma(\F_i) = \sigma(F_j)
+            \] for $(i,j) = \{(1,2), (2,1)\}$
+            \item Suppose $\F_1 \subset \sigma(\F_2) \quad \& \quad \F_2 \subset \sigma(F_1)$. Since $\F_1 \subset \sigma(\F_2)$,  $\sigma(\F_2)$ is then a sigma-field containing $\F_2$. Then $\sigma(\F_1) \subset \sigma(\F_2)$ by the minimality of $\sigma(\F_1)$. We have the other direction by swapping $1$ and $2$.
+        \end{itemize}
+    \end{proof}
+\end{bbox}
+We now involve some topology in our discussion of measure theory.
+\begin{gbox}{Borel Sigma Field}
+Let $X$ be a topological space (e.g. Euclidean space $\bR^d$). The Borel $\sigma$-field $\B(X)$ is the $\sigma$-field generated by the open subsets in $X$. \[
+\B(X) = \sigma(\{\text{open subsets of $X$}\}).
+\]
+Events in $\B(X)$ are called Borel sets.
+\begin{itemize}
+    \item Here is a useful fact. For $X = \bR^d$, every open set $U$ is countable union of open balls \[
+    U = \bigcup_{i=1}^\infty B(x_i, r_i)
+    \]
+    Therefore,
+    \[\B(\bR^d) = \sigma\{\text{open balls in $\bR^d$}\}.\]
+\end{itemize}
+\end{gbox}
+\section{Measures}
+Additivity is an essential assumption on probability measures. This is analogous to the linearity of linear functions. 
+\begin{gbox}{Countable Additivity}
+    A function $\mu: \F \to [0,\infty]$ is called a measure if it is countably additive. i.e., if If $E_1, E_2, E_3,\dots \in \F$ are all disjoint, then \[
+    \mu(\bigsqcup_{n=1}^\infty E_n) = \sum_{n=1}^\infty \mu(E_n).
+    \]
+    The triplet $(\Omega, \F, \mu)$ is then called a measure space. 
+    If $\mu(\Omega) < \infty$, we say $\mu$ is a finite measure. If $\mu(\Omega) = 1$, we say $\mu$ is a probability measure and $(\Omega, \F, \mu)$ is a probability space. The number $1$ is a special number, needless to say lol.
+\end{gbox}
+\begin{pbox}{Example of measures}
+\begin{itemize}
+    \item The constant measures $\mu \equiv 0$ or $\mu \equiv \infty$ (on any $(\Omega, \F)$). 
+    \item Point mass: on $(\Omega, 2^\Omega)$, fix a point $\omega_0 \in \Omega$, and define by\[
+    \delta_{\omega_0}: 2^\Omega \to \{0,1\} 
+    \] by \[
+        \delta_{\omega_0}(E) = \begin{cases}
+            1 \quad \textbf{if $\omega_0 \in E$.}\\
+            0 \quad \text{if $\omega_0 \not E$.}
+        \end{cases}
+    \]
+    \item To verify its additivity, note that if $\{E_n\}_{n=1}^\infty$ are disjoint, then $\omega_0$ is in at most $1$ of the $E_n$. The next step is to consider the two cases: the case where there is some $E_n$ that contains $\omega_0$ and the case where there is no $E_n$ that contains $\omega_0$.
+\end{itemize}
+\end{pbox}
+\begin{bbox}{Positive Scalar Multiple of a Measure is still a Measure. Countable Sum of Measures is still a Measure.}
+    If $\mu$ is a measure, so is $\alpha \mu$ for any $\alpha\geq 0$.
+    \[
+    (\alpha\mu)(E) = \alpha \cdot \mu(E).
+    \]
+    If $\{\mu_j\}_{j=1}^{\infty}$ is a countable set of measures and $\mu_j \geq 0$ and is allowed to take infinite value (for convergence considerations), then \[
+    \mu = \sum_{j=1}^{\infty} \mu_j
+    \] is a measure. 
+    \begin{proof}
+        If $\{E_i\}_{i=1}^\infty$ are disjoint events in $\F$, then \begin{align*}
+            \mu(\bigsqcup_{i=1}^\infty E_i) &= \sum_{j=1}^\infty \mu_j(\bigsqcup_{i=1}^\infty E_i) \\
+            &= \sum_{j=1}^\infty\left(\sum_{i=1}^\infty \mu_j(E_i)\right)\\
+            &= \sum_{i=1}^\infty \sum_{j=1}^\infty \mu_j(E_i).\\
+            &= \sum_{i=1}^\infty \mu(E_i)
+        \end{align*}
+        The last equality is by Tonelli's theorem since we have positivity of the $\mu_j$'s. 
+    \end{proof}
+\end{bbox}
+\begin{pbox}{Construction of Discrete Probabilities}
+    \[
+    \mu = \sum_{j=1}^\infty p_j \delta_{\omega_j} 
+    \] for some $\omega_j \in \Omega, p_j \geq 0$. This is a weighted sum of indicators.
+    \newline
+    If $\sum_{j=1}^\infty p_j = 1$, then this is a probability measure \[
+    \mu(\Omega) = \sum_j p_j = 1.
+    \]
+    If $\{\omega_j\}_{j=1}^\infty$ is all of $\Omega$, this is called discrete probability: \[
+    \mu(E \in \F) = \sum_{j: \omega_j \in E} p_j = \sum_{\omega \in E} \mu(\{\omega\}) 
+    \]
+\end{pbox}
+\begin{bbox}{The Very Basic Properties of Measures}
+    \begin{enumerate}
+        \item Monotonicity: If $A, B \in \F$ and $A\subseteq B$, $\mu(A)\leq \mu(B)$.
+        \begin{proof}
+            \[
+            B = (B - A) \sqcup A
+            \]
+        \end{proof}
+        \item Some algebra: If $A, B \in \F$, \[
+        \mu(A \cup B) + \mu(A\cap B) = \mu(A) + \mu(B)
+        \]
+        \[
+        \mu(A\cup B) = \mu(A) + \mu(B) - \mu(A\cap B)
+        \]
+        \item Subadditivity: If $\{B_n\}_{n=1}^\infty$ are in $\F$, then $\mu(\bigcup_{n=1}^\infty) \leq \sum_{n=1}^\infty \mu(B_n)$
+        \begin{proof}
+            Consider $A_1 = B_1, A_2 = B_2 - B_1,..., A_n = B_n - (B_1\cup\dots \cup B_{n-1})$. They form the same union.
+        \end{proof}
+    \end{enumerate}
+\end{bbox}
+\section{Finitely Additive Measures}
+Measures are often hard to construct, so we can start with a weaker notion of measure that we can build up to get a measure.
+\begin{gbox}{Premeasurable Space}
+    A pair $(\Omega, \mathcal{A})$ is a premeasruable space if $\mathcal{A}$ is a \textit{field} over $\Omega$. A countably additive function \[
+    \mu: \mathcal{A} \to [0,\infty]
+    \] is called a premeasure.\\
+    If we assume that $\chi$ is only finitely-additive, i.e. \[
+    \chi(A\sqcup B) = \chi(A)+ \chi(B),
+    \]
+    We call $\chi$ a \textit{finitely-additive measure}.
+    \begin{itemize}
+        \item The difference between a field and a $\sigma$-field is that a field is only assumed to be closed under \textit{finite} union.
+        \item The difference between a premeasure and a measure is just the structure of their domains.
+    \end{itemize}
+\end{gbox}
+Our first objective is to construct a finitely additive measure on a field.
+\begin{bbox}{Superadditivity of Finitely additive Measure}
+    Let $(\Omega, \mathcal{A}, \chi)$ be a finitely-additive measure space. If $\{A_i\}_{i=1}^\infty$ are disjoint in $\mathcal{A}$ and it so happens that \[
+    A = \bigsqcup_{i=1}^\infty A_i \in A,
+    \] then \[
+    \chi(A) \geq \sum_{i=1}^\infty \chi(A_i)
+    \]
+    \begin{proof}
+        Here is a very important technique: when dealing something infinite, start with something finite. Let $n\in \bN$ be arbitrary, \[
+        \bigsqcup_{i=1}^n A_i \in \mathcal{A}
+        \] because $\mathcal{A}$ is a field. It is also a subset of $A$ so but monotonicity, \[
+        \chi(\bigsqcup_{i=1}^n A_i) \leq \chi(A)
+        \]
+        Now, we complete the proof by taking the limit as $n\to \infty$.
+    \end{proof}
+    We will see an example of how this inequality can be strict.
+\end{bbox}
+
+\subsection{A Borel Field}
+One possible natural generating set for the Borel $\sigma$-field $\mathcal{B}(\bR)$ is \[
+\mathcal B_{(]} =\{(a,b]:-\infty \leq a \leq b \leq \infty\}
+\]
+What about the field gerated by these intervals? It is \[
+\mathcal{A} \supset \{\text{finite disjoint unions of intervals in $\mathcal B_{(]}$}\}
+\]
+It's clear (especially if we visualize this) that the above subset satisfies the field axioms (closed under finite union and complement),\\
+so $\mathcal{A}$ is actually equal to \text{finite disjoint unions of intervals in $\mathcal B_{(]}$}.
+
+\subsection{Semi-Algebras of Sets}
+
+We now introduce an even weaker structure on $\Omega$. 
+
+\begin{gbox}{Semi-Algebra}
+A collection $\mathcal{S}\subset 2^{\Omega}$ if called a semi-algebra or elementary class if \begin{itemize}
+    \item \[
+    \emptyset \in \mathcal{S}
+    \]
+    \item If $A, B \in \mathcal{S}$, then $A\cap B \in \mathcal{S}$.
+    \item If $\A \in \mathcal{S}$, then $A^C$ is a finite disjoint union of elements from $\mathcal{S}$.
+\end{itemize}
+The canonical example of semi-algebra is \[
+\mathcal{S} = \{(a,b]: -\infty \leq a \leq b \leq \infty\}.
+\]
+\end{gbox}
+\begin{bbox}{Field Generated by Semi-Algebra}
+    If $\mathcal{S}$ is a semi-algebra over $\Omega$, then the field generated by $\mathcal{S}$, $\mathcal{A}(\mathcal{S})$, is equal to \[
+    DU(\mathcal{S}) := \{\text{All finite disjoint unions of sets from $\mathcal{S}$}\}
+    \]
+    \begin{proof}
+        \begin{itemize}
+            \item First of all, \[
+            \mathcal{S} \subset DU(\mathcal{S}) \subset \mathcal{A}(\mathcal{S})
+            \]
+            because a field is automatically closed under finite union.
+            It suffices to show that $DU(\mathcal{S})$ is a field itself.
+            \item To check closure under finite intersection, \[
+            D = \bigsqcup_{i=1}^n A_i, E=\bigsqcup_{j=1}^m B_i \in DU(\mathcal{S})
+            \]
+            \[
+            D \cap E = (\bigsqcup_{i=1}^n A_i)\cap (\bigsqcup_{j=1}^m B_i) = \bigsqcup_{i,j}(A_i \cap B_j) \in DU(\mathcal{S})
+            \]
+            Each of $A_i \cap B_j \in S$ since definition of semi-algebra, and different pairs are disjoint.
+            \item Closure under complement: \[
+            D^C = \bigcap_i A_i^C
+            \]
+            Each of the $A_i^C$ is a finite disjoint union $\bigsqcup_{j_i} C_{j_i}$of elements in $\mathcal{S}$. \[
+            \bigcap_i A_i^C = \bigcap_i (\bigsqcup_{j_i} C_{j_i}) = \bigsqcup_{j_i, 1\leq i\leq m}(\bigcap_{i,j_i}C_{j_i})\in DU(\mathcal{S})
+            \]
+        \end{itemize}
+    \end{proof}
+\end{bbox}
+\begin{bbox}{}
+    Let $\mathcal{S}$ be a semi-algebra over $\Omega$. Let \[
+    \chi : \mathcal{S} \to [0,\infty]
+    \] be finitely additive. Then there is a \textit{unique} extension of $\chi$ to a finitely-additive measure on $A(\mathcal{S})$, defined by \[
+    A = \bigsqcup_{i=1}^n E_i \implies \chi(A):=\sum_{i=1}^n \chi(E_i)
+    \]
+    \begin{proof}
+        This identity must hold if $\chi$ is a finitely additive measure. Therefore, it uniquely defines the extension. We have to show that this is well-defined, i.e. $\chi(A)$ cannot possibly be multi-valued. \begin{itemize}
+            \item Suppose there are two ways to partition the set $A$, \[
+            A = \bigsqcup_{i=1}^n E_i = \bigsqcup_{j=1}^m F_j
+            \]
+            \item Note that \[
+            E_i = \bigsqcup_j E_j \cap F_j
+            \]
+            \[
+            \chi(E_i) = \sum_j \chi(E_i \cap F_j), \quad \chi(A) = \sum_{i=1}^n\sum_{j=1}^m\chi(E_i\cap F_j)
+            \]
+        \end{itemize}
+    \end{proof}
+\end{bbox}
+\section{Stieljes Premeasures on the Borel Field}
+Let \[
+F:\bR \to \bR
+\] be any non-decreasing function. On the semi-algebra \[
+b_{(]} = \{(a,b]: -\infty \leq a \leq b \leq \infty\},
+\]
+define \[
+\chi_F((a,b]) = F(b) - F(a) \geq 0.
+\]
+We claim that $\chi_F$ is additive on the semi-algebra $d_{(]}$:
+\begin{proof}
+    \begin{align*}
+        (a,b] &= (a,c] \sqcup (c,d],\quad a < c < b\\
+        \chi_F(a,b] &= F(b)-F(a)\\
+        &= (F(c)-F(a))+(F(b)-F(a)) \\
+        &= \chi_F((a,c]) + \chi_F((c,b])
+    \end{align*}
+\end{proof}
+By the previous proposition, we know that $\chi_F$ extends to a finitely-additive measure on \[
+\mathcal{A}(b_{(]}) = \mathcal{B}_{(]}(\bR).
+\]
+Now let's answer the question: Is it a premeasure? That is, is it countably additive? 
+\begin{pbox}{Necessity of Right Continuity}
+    Fix $a\in \bR$, \[
+    (a,a+1] - \bigsqcup_{n=1}^\infty (a+\frac{1}{n+1}, a+\frac{1}{n}] \in \mathcal{B}_{(]}(\bR)
+    \]
+    Now \begin{align*}
+        \chi_F((a,a+1]) &= F(a+1) - F(a)\\
+        \sum_{n=1}^\infty \chi_F((a+\frac{1}{n+1}, a+\frac{1}{n}])&= \sum_{n=1}^\infty F(a+\frac{1}{n+1}) - F(a+\frac{1}{n})\\
+        &= \lim_{m\to\infty} F(a+1) - F(a+\frac{1}{m})\\
+        &= F(a+1) - F(a+)
+    \end{align*}
+where \[
+F(a+) := \lim_{\epsilon\downarrow a} F(a+\epsilon)
+\]
+Therefore, $\chi_F$ is not countably additive if $F(a+) \neq F(a)$. This shows that for a finitely-additive measure, it's possible to have $\chi(A) > \sum_{i=1}^\infty \chi(A_i)$ as we remarked previously.
+\end{pbox}
+\begin{bbox}{$\chi_F$ is a premeasure iff F is right-continuous}
+    \begin{theorem}
+        The finitely-additive measure $\chi_F$ is a premeasure (i.e. countably additive) on $\mathcal{B}(\bR)$ iff $F$ is right-continuous on $\bR$, i.e. \[
+        \lim_{\delta \to 0} F(a+\delta) = F(a)
+        \]
+    \end{theorem}
+\end{bbox}
+\begin{bbox}{Finitely additive on a field and countably subadditive on semi-algebra means countably additive on field.}
+    Let $\mathcal{S} \subseteq 2^\Omega$ be a semi-algebra. A finitely-additive measure \[
+    \chi: \mathcal{A}(\mathcal{S})\to[0,\infty]
+    \]
+    is a premeasure iff it is countably subadditive on $\mathcal{S}$: \[
+    E = \bigsqcup_{j=1}^\infty E_j \in S \implies \chi(E) \leq \sum_{j=1}^\infty \chi(E_j)
+    \]
+    \begin{proof}
+        \begin{itemize}
+            \item Premeasures are countably additive.
+            \item Finitely-additive measures are always superadditive, so it suffices to prove that $\chi$ is countably subadditive on $\mathcal{A} = \mathcal{A}(\mathcal{S})$.
+            \item Let \[
+            A = \bigsqcup_{n=1}^\infty A_n
+            \] where $A$ and $A_n$ are sets in the field $\mathcal{A}$. Now we decompose them into sets from $\mathcal{S}$.
+            Let \[
+            A = \bigsqcup_{j=1}^n E_j, \quad A_n = \bigsqcup_{i=1}^{N_n} E_i^n
+            \]
+            Now let's apply some set algebra, \[
+            E_j = \bigsqcup_n (A_n \cap E_j) = \bigsqcup_n \bigsqcup_{i=1}^{N_n} E_i^n \cap E_j
+            \]
+            By our assumption of $\chi$ being subadditive on the semi-algbera $\mathcal{S}$, \[
+            \chi(E_j)\leq \sum_n \sum_i\chi(E_i^n \cap E_j)
+            \]
+            Now \begin{align*}
+                \chi(A) &= \sum_{j=1}^N X(E_j) \\
+                &\leq \sum_{j=1}^N\sum_{n=1}^\infty\sum_{i=1}^{N_n} \chi(E_i^n \cap E_j)\\
+                &\leq \sum_{n=1}^\infty\sum_{i=1}^{N_n}\sum_{j=1}^N \chi(E_i^n \cap E_j)\\
+                &=\sum_{n=1}^\infty \chi(A_n)
+            \end{align*}
+        \end{itemize}
+    \end{proof}
+\end{bbox}
+We now that the Stieljes construction with a right-continuous $F$ \[
+\chi_F: \mathcal{A}(d_{(]}) = \mathcal{B}_{(]}(\bR) \to [0,\infty)
+\] is indeed a premeasure by showing that it is countably subadditive on the semi-algbera $b_{(]} = \{(a,b]\}$. Let's assume that $a,b <\infty$ for convenience. Let \[
+(a,b] = \bigsqcup_{j=1}^\infty(a_j,b_j].
+\] Compactness is a useful concept for us to reduce a countable situation to a finite situation. Let's let consider a closed interval \[
+[a+\delta,b] \subset (a,b] = \bigsqcup_[j=1]^\infty (a_j,b_j].
+\] Compactness is about open covers, so let's modify the upper bound of $(a_j,b_j]$ a little bit: \[
+[a+\delta, b] \subset (a,b] = \bigsqcup_{j=1}^\infty (a_j,b_j] \subset \bigsqcup_{j=1}^\infty (a_j,b_j + \delta_j)
+\]
+By compactness, \[
+[a+\delta,b] \subset \bigsqcup_{j=1}^N (a_j,b_j + \delta_j) \quad \text{for some $N < \infty$.}
+\]
+$\chi_F$ is a finitely additive measure over the field of unions. \begin{align*}
+    \chi_F(a+\delta,b]&\leq \sum_{j=1}^N\chi_F(a_j,b_j+\delta_j] \leq \sum_{j=1}^\infty \chi_F(a_j,b_j+\delta_j]\\
+    &=\sum_{j=1}^\infty \chi_F(a_j,b_j] + \chi_F(b_j,\delta_j]\\
+    \chi_F(a+\delta,b]&\leq \sum_{j=1}^\infty \chi_F(a_j,b_j] + \sum_{j=1}^\infty \chi_F(b_j,\delta_j]
+\end{align*}
+$\sum_{j=1}^\infty \chi_F(b_j,\delta_j]$ can be arranged to be arbitrarily small. For example, for any $\epsilon > 0$, choose $\delta_j > 0$ such that $F(b_j + ]delta_j)-F(b_j) < \frac{\epsilon}{2_j}$. We can do this by the right continuity of $F$.\\
+On the other hand, \[
+\chi_F(a+\delta,b] = F(b) - F(a+\delta) \to F(b)-F(a)
+\] as $\delta \to 0$ and the right hand side does not change when we take the limit. Therefore, we have shown that \[
+\text{$\chi_F$ is a premeasure on the Borel \textit{field} $\mathcal{B}_{(]}(\mathbb{R})$}.
+\]
+If we choose \[
+F(x) = x, \quad \chi (a,b] = b-a,
+\] then we call it \textit{Lebesgue premeasure}. Notably, the Lebesgue premeasure is translation-invariant.\\
+Our next goal is to extend our premeasure on the field to a full measure on a sigma-field.
+
+\section{Outer Measure}
+We will now move on to the measure extension theorem. Suppose we have a premeasure space $(\Omega, \mathcal A, \mu)$. We want to extend $\mu$ to a measure 
+\[
+\bar \mu : \sigma(\mathcal A) \to [0,\infty],
+\]
+i.e. find a $\sigma$-field $\mathcal F \supseteq \sigma(\mathcal A)$ and a measure $\bar \mu$ on $\mathcal F$ such that 
+\[
+\bar \mu |_{\mathcal A} = \mu
+\]
+
+\begin{bbox}{{Theorem: Frechet, 1924}}
+    Every premeasure extends to a measure. The extension is unique if $\mu$ and therefore $\bar \mu$ is $\sigma$-filed
+    \begin{gbox}{Sigma-Finite}
+    $\mu$ is a sigma-finite measure on $\Omega$ if $\Omega = \bigcup_{j=1}^\infty A_j$ such that 
+    \[
+    \mu(A_j) < \infty.
+    \]
+\end{gbox}
+\end{bbox}
+\begin{pbox}{Non-Uniqueness of Extensions}
+    Let $(\Omega, \mathcal A, \mu) = (\mathbb R, \mathcal B_{(]}, \infty)$. 
+    \[
+    \mu(A) = \begin{cases}
+        \infty \quad \text{if $A\neq \emptyset$}\\
+        0 \quad \text{if $A = \emptyset$}.
+    \end{cases}
+    \]
+    There is a natural extension to $(\Omega, \mathcal B(\mathbb R), \bar \mu)$ where $\bar \mu$ is defined by the same formula.
+    \newline
+    However, another possible extension $\tilde \mu$ can be defined as
+    \[
+    \tilde \mu(A) = |A|, \quad \text{the cardinality of $A$.}
+    \]
+\end{pbox}
+\begin{bbox}{Caratheodory's Extension}
+    Let $\Omega$ be a set and $\mathcal E \subseteq 2^{\Omega}$ such that $\empty, \Omega \in \mathcal E$. Let $\rho: \mathcal E \to [0,\infty]$ such that $\rho(\emptyset)=0$. Define 
+    \[
+    \rho^*(A) = \inf\left\{\sum_{j=1}^\infty \rho(E_j): \quad E_j \in \mathcal E, A\subseteq \bigcup_{j=1}^\infty E_j\right\}
+    \]
+    \begin{itemize}
+        \item If we define \[
+    \rho^*: 2^\Omega \to [0,\infty] 
+    \] as follows:
+    \[
+    \rho^*(A) = \sum_{i=1}^\infty \rho(E_j),
+    \] where $A = \bigsqcup_{j=1}^\infty E_j$, but it's usually not true $A$ can be decomposed like this. 
+    \item
+    Note that we previously saw that this is well-defined though, assuming $\mathcal E$ has a rich-enough structure.
+    \end{itemize}
+\end{bbox}
+\end{document}

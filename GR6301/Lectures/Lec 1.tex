@@ -1,0 +1,174 @@
+\documentclass[../main]{subfiles}
+\begin{document}
+\chapter{Set Theory}
+We will be dealing with sets a LOT. Here is just a routine notation introduction,
+\begin{notation*} 
+    \begin{itemize}
+        \item Let the sample space be $\Omega: \{\omega: \omega \in \Omega\}$.
+        \item $\phi$ be the empty set.
+        \item Let the power set $2^\Omega$.
+        \item $A \cap B$, $A \cup B$, $A \triangle B$ for symmetric difference, $A\backslash B$ for set difference.
+    \end{itemize}
+\end{notation*}
+\begin{gbox}{Monotone Sequence of Sets}
+    A sequence $\{A_n: n\in \mathbb N\}$ is called monotone if either 
+    \begin{itemize}
+        \item $A_n \subset A_{n+1} \,\forall n$ (increasing)
+        \item $A_n \supset A_{n+1} \, \forall n$ (decreasing).
+    \end{itemize}
+\end{gbox}
+\begin{gbox}{Limit Superior and Limit Inferior}
+    The limit superior of a sequence of sets $A_n$ is 
+    \[
+    \limsup_{n\to\infty} A_n = \bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k
+    \]
+    The limit inferior is 
+    \[
+    \liminf_{n\to \infty} A_n  = \bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k
+    \]
+\end{gbox}
+Here is the interpretation:
+\begin{itemize}
+    \item Limit superior means that $\forall n$, there exists $k \ge n$, $\omega\in A_k$. This means that $\omega$ occurs infinitely often.
+    \item Limit inferior means that $A_n$ occurs eventually. It is the set $\{\omega\in\Omega: \omega\in A_n \quad \text{for all but finitely many $n$}\}$.
+\end{itemize}
+\begin{exercise}
+    \[
+    \liminf A_n = (\limsup A_n^C)^C
+    \]
+    \begin{proof}
+        Use de Morgan.
+    \end{proof}
+\end{exercise}
+\begin{exercise}
+    \[
+    \liminf A_n \subset \limsup A_n
+    \]
+    \begin{proof}
+        If $\omega_0 \in \liminf A_n = \{\omega\in\Omega: \exists N, \ \omega\in A_n \ \forall n>N\}$, then for any $n$, there exists $k\ge n$ such that $\omega\in A_k$.
+        \begin{remark}
+            Note that it's possible for $\omega$ to be in infinitely many $A_i$, while not in infinitely many $A_j$.
+        \end{remark}
+    \end{proof}
+\end{exercise}
+\begin{pbox}{Example}
+    Suppose we have $\{A_n\}$ where $A_n = [-1,\frac{1}{n}]$ for $n$ odd, and $A_n = [-\frac{1}{n}, 1]$ for $n$ even. 
+    \begin{itemize}
+        \item Limit superior: 
+        \[
+        \limsup A_n = \bigcap_{n=1}^\infty \bigcup_{k=n}^\infty \begin{cases}
+            [-1,\frac{1}{k}] \quad \text{k odd}\\
+            [-\frac{1}{k}, 1] \quad \text{k even}
+        \end{cases} = [-1,1]
+        \]
+        \item \[
+        \limsup A_n = \bigcup_{n=1}^\infty \bigcap_{k=n}^\infty \begin{cases}
+            [-1,\frac{1}{k}] \quad \text{k odd}\\
+            [-\frac{1}{k}, 1] \quad \text{k even}
+        \end{cases} = \{0\}
+        \]
+    \end{itemize}
+\end{pbox}
+\begin{bbox}{Criterion of Convergence}
+\[
+\lim_n A_n \to A
+\]
+\centering iff 
+\[
+\limsup_n A_n = \liminf_n A_n = A
+\]
+\begin{proof}
+    $\omega\in A$ implies that there exists $N$ such that $\omega \in A_n$ for all $n > N$. This means that $\omega$ is in all but finitely many $A$'s and $\omega$ is in infinitely many $A$'s. 
+    \newline
+    On the other hand, if $\omega$ is in all but finitely many $A$' and $\omega$ is in finitely many $A$'s. Then there exists $N$ such that $\omega \in A_n$ for all $n > N$.
+\end{proof}
+\end{bbox}
+\begin{bbox}{Proposition}
+    If $A_n \subset A_{n+1}$ for all $n$, then
+    \[
+    \lim_n A_n = \bigcup_{n=1}^\infty A_n
+    \]
+    If $A_n \supset A_{n+1}$ for all $n$, then
+    \[
+    \lim_n A_n = \bigcap_{n=1}^\infty A_n.
+    \]
+\end{bbox}
+\begin{proof}
+    For the increasing case,
+        \[
+        \bigcup_{k=n}^\infty A_k = \bigcup_{k=1}^\infty A_k\ \implies \ \limsup_n A_n = \bigcup_{n=1}^\infty A_n
+        \]
+    \end{proof}
+\begin{pbox}{Example}
+    Let \[
+    A_n = [0,\frac{1}{n}]
+    \]
+    $A_n$ is decreasing, and $\lim A_n = \bigcap_n A_n = \{0\}$.
+    \newline
+    Now let 
+    \[
+    B_n = (0,\frac{1}{n}]
+    \]
+    then $\lim B_n = \emptyset$.
+\end{pbox}
+\begin{bbox}{Corollary}
+    For any arbitrary sequence $\{A_n\}$, we have that 
+    \[
+    \limsup A_n = \lim_{n\to\infty} \bigcup_{k=n}^\infty A_k
+    \]
+    \[
+    \liminf A_n = \lim_{n\to\infty}\bigcap_{k=n}^\infty A_k
+    \]
+\end{bbox}
+\begin{proof}
+    \[
+    \limsup_{n} A_n = \bigcap_{n=1}^\infty \bigcup_{k=n}^\infty A_k
+    \]
+    Let $D_n = \bigcup_{k=n}^\infty A_k$, then $D_n$ is decreasing. By the previous proposition, 
+    \[
+    \bigcap_{n=1}^\infty D_n = \lim_{n\to \infty} D_n
+    \]
+\end{proof}
+\begin{gbox}{Indicator}
+    An indicator of $A$ is 
+    \[
+    \mathbf{1}_{A}(\omega) = \begin{cases}
+        1 \quad \text{if $\omega \in A$}\\
+        0 \quad \text{otherwise}
+    \end{cases}
+    \]
+\end{gbox}
+\begin{exercise}
+    Show \begin{itemize}
+        \item $\mathbf{1}_{A} \le \mathbf{1}_B$ if $A \subset B$.
+        \item $\mathbf{1}_{A^C} = 1-\mathbf{1}_{A}$.
+        \item $\mathbf{1}_{A\cup B} = \mathbf{1}_{A} + \mathbf{1}_{B} \, - \mathbf{1}_{A\cap B}$.
+    \end{itemize}
+    I think the proofs to these statements are trivial.
+\end{exercise}
+\begin{gbox}{Limit superior of real-valued sequence}
+    Let $\{x_n\}$ be a real-valued sequence,
+    \begin{itemize}
+        \item $\limsup_{n\to\infty} x_n = \inf_{n} \sup_{k\ge n} x_k$.
+        \item $\liminf_{n\to\infty} x_n = \sup_n \inf_{k\ge n} x_n$.
+    \end{itemize}
+\end{gbox}
+\begin{bbox}{Proposition}
+    \[
+    - \liminf x_n = \limsup -x_n
+    \]
+\end{bbox}
+\begin{bbox}{Proposition}
+    \[
+    \liminf_n \mathbf{1}_{A_n} (\omega) = \mathbf{1}_{\liminf A_n} (\omega)
+    \]
+    \[
+    \limsup_n \mathbf{1}_{A_n} (\omega) = \mathbf{1}_{\limsup A_n} (\omega)
+    \]
+\end{bbox}
+\begin{proof}
+    $1_{\bigcap_{k=n}A_k}(\omega) = 1$ iff $\omega \in A_k$ for all $k\ge n$. Iff $\inf_{k\le n} \mathbf{1}_{A_n}(\omega) = 1$.
+\end{proof}
+
+Task: Read chapter 2 of Billingsley.
+\end{document}

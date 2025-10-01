@@ -1,0 +1,106 @@
+\documentclass[../main]{subfiles}
+\begin{document}
+
+\chapter{Measures}
+\begin{gbox}{Measure}
+    Let $\mathcal E$ be a $\sigma$-field on a set $E$. A set function $\mu:\mathcal E\to[0,\infty]$ is called a measure if
+    \begin{enumerate}
+        \item $\mu(A)\ge 0$ $\forall A\in\mathcal E$ (This is actually included in the definition above)
+        \item $\mu(\emptyset) =0$ (otherwise, we easily get contradiction. This can be a property instead of an axiom in my opinion.)
+        \item Countable additivity: $\mu(\bigsqcup_{i=1}^\infty A_i) = \sum_{i=1}^\infty \mu_0(A_i)$
+    \end{enumerate}
+\end{gbox}
+A measure space is just the triplet $(E,\mathcal E, \mu)$. Probability space will be denoted as $(\Omega, \mathcal F, \mathbb P)$.
+
+\begin{pbox}{Dirac Measure}
+    Let $x_0\in E$, define the Diract measure at $x_0$ as
+    \[
+    \delta_{x_0}(A) = \begin{cases}
+        1 \quad \text{if $x_0 \in A$}\\
+        0 \quad \text{if $x_0 \notin A$}
+    \end{cases}.
+    \]
+\end{pbox}
+\begin{pbox}{Counting Measure}
+    Let $D \subset E$, then 
+    \[
+    \eta_{D}(A) = |A\cap D|
+    \]
+    is called the counting measure. If $D$ is countable, $\eta(A) = \sum_{x\in D}\delta_{x}(A)$.
+\end{pbox}
+\begin{pbox}{Discrete measure}
+    Let $m(x) \ge 0$, $x\in D$, $D$ is countable. Then
+    \[
+    \mu(A) = \sum_{x\in D}m(x) \delta_{x}(A)
+    \]
+    is a discrete measure.
+\end{pbox}
+\begin{gbox}{$\sigma$-finiteness}
+    A measure $\mu$ is called $\sigma$-field it we can write the underlying space $E$ as a countable union of sets with finite measure, i.e. 
+    \[
+    \exists E_n, \ E=\bigcup_n E_n\quad  \mu(E_n) <\infty\  \forall n.
+    \]
+\end{gbox}
+\begin{pbox}{Example}
+    $(E,\mathcal E) = (\mathbb N, 2^{\mathbb N})$ with the counting measure $\eta$.
+    \[
+    \mathbb N = \bigcup_{n}\{1,\dots, n\} = \bigcup_n A_n,\quad \eta(A_n) < \infty.
+    \]
+\end{pbox}
+\begin{pbox}{Lebesgue Measure}
+    We will prove next week that there exists a unique measure $\mu$ on $(\mathbb R, \mathcal B(\mathbb R))$ that gives us the notion of length, i.e. $\mu((a,b]) = b-a$.
+\end{pbox}
+\begin{bbox}{Properties}
+    Let $E$ be a set, $\mathcal E_0$ be a field. $\mu$ a measure on $\mathcal E_0$.
+    \begin{enumerate}
+        \item $A,B\in \mathcal E_0$, $A\cap B = \emptyset \implies \mu(A\cup B) = \mu(A)+\mu(B)$. (Finite additivity is obvious)
+        \item $A,B\in \mathcal E_0$, $A\subset B \implies \mu(A) \le \mu(B)$. (Monotone)
+        \item $A_1,\dots, A_n\in \mathcal E_0 \implies \mu(\bigcup_{i=1}^n A_i) \le \sum_{i=1}^n \mu(A_i)$. (Actually we can extend this to countable sub-additivity)
+        \item If $\mu$ is finite and $A\subset B$, then $\mu(B\setminus A) = \mu(B) - \mu(A)$.
+        \item $\mu(A\cup B) = \mu(A) +\mu(B) - \mu(A\cap B)$.
+    \end{enumerate}
+\end{bbox}
+\subsection*{Continuity of Measure}
+\begin{bbox}{Theorem}
+    Let $(E,\mathcal E,\mu)$ and $\{A_n\} \in \mathcal E$.
+    \begin{itemize}
+        \item Continuity from below: If $A_n \uparrow A$, $A=\bigcup_{i=1}^\infty A_i$, then 
+        \[
+        \lim \mu(A_n) = \mu(A)
+        \]
+        \item Continuity from above: If $A_n \downarrow A$, $A=\bigcap_{i=1}^\infty A_i$, and $\mu(A_n) < \infty$ from some index $n$ onward, then 
+        \[         
+        \lim \mu(A_n) = \mu(A)         
+        \] 
+        \item Countable subadditivity.
+        \end{itemize}
+\end{bbox}
+\begin{proof}
+    (i) The trick is to disjointize so that we can utilize countable additivity. $B_i = A_i \setminus A_{i-1}$, then $A_n = \bigcup_{i=1}^\infty B_i$. $\mu(A_n) = \mu(\bigcup_{i=1}^n B_i)$. Then 
+    \[
+    \lim_{n\to\infty}\mu(A_n) = \sum_{i=1}^\infty \mu(B_i) =\mu(\bigcup_{i=1}^\infty B_i) = \mu(A).
+    \]
+    \item Define $C_i := A_{1}\setminus A_i \in \mathcal E$. 
+\end{proof}
+\begin{pbox}{Example}
+    From above , $(\mathbb N, 2^{\mathbb N}, \eta)$, $A_n=\{n,n+1,\dots\}$ is a decreasing sequence of sets. The limit is the empty set, i.e. $\bigcap_n A_n =\emptyset$, $\eta(A_n) =\infty$ for all $n$. Therefore, the assumption $\mu(A_n) <\infty$ for some point onwards is not redundant.
+\end{pbox}
+Finite additivity together with a special case of continuity from above yields countable additivity.
+
+\begin{bbox}{Proposition}
+    Let $\mu$ be a finite additive probability measure on $\mathcal E$. Then $\mu$ is a probability measure on $\mathcal E$ if and only if it is continuous at $\emptyset$ (i.e. if $A_n\downarrow \emptyset, A_n \in \mathcal E$, then $\lim_{n\to\infty} P(A_n) = 0$.
+    \begin{proof}
+    If $\mu$ a probability measure, we can apply the theorem above since we have a finite measure.
+
+    First, let $B=\bigsqcup_{i=1}^\infty B_i$, $B_i\in \mathcal E$, $B_i\cap B_j = \emptyset$ for all $i\ne j$. 
+
+    \emph{Key step}: let $B = (\bigsqcup_{i=1}^k B_i)\cup (\bigcup_{i=k+1}^\infty B_i)$.
+
+    They are disjoint and 
+    \[
+    \mu(B) = \mu(\bigsqcup_{i=1}^k B_i) + \mu(\bigcup_{i=k+1}^\infty B_i)
+    \] 
+    by finite additivity.
+    \end{proof}
+\end{bbox}
+\end{document}

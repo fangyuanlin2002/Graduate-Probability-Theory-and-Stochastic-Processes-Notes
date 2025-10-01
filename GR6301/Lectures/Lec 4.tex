@@ -1,0 +1,47 @@
+\documentclass[../main]{subfiles}
+\begin{document}
+\chapter{$\Lambda$ and $\Pi$ Systems}
+\begin{gbox}{MOnotone Class}
+    A class $\mathcal M$ is called monotone class if for monotone sequence of sets $\{A_n\}\in \mathcal M$, we have 
+    \[
+    \lim_n A_n \in \mathcal M.
+    \]
+\end{gbox}
+\begin{bbox}{Theorem}
+    A class $\mathcal F$ is a $\sigma$-field iff it's a field and it's a monotone class.
+\end{bbox}
+\begin{proof}
+    Suppose $\mathcal F$ is a field and a monotone class. Let $\{A_i\}$ be a countable collection of measurable sets. We want to show $\bigcup_i A_i \in \mathcal F$ by constructing a monotone sequence whose union is equal to $\{A_i\}$. Define
+    \[
+    B_i = \bigcup_{j=1}^i A_j
+    \]
+    Then $B_i$ is increasing and $\bigcup_{i=1}^\infty A_i = \bigcup_{i=1}^\infty B_i \in \mathcal F$ by the definition of monotone class
+\end{proof}
+
+\begin{gbox}{$\Pi$-system}
+    A class $\mathcal P$ is a $\Pi$-system if $A,B\in\mathcal P$, we have that $A\cap B\in\mathcal P$.
+\end{gbox}
+\begin{pbox}{Example}
+    $\mathcal C = \{B\subset \mathbb R^n" B=\{I_1\times I_2\times \dots\times I_n\}\}$ where $I_j = (-\infty, x_j], \ x_j \in \mathcal R$. Then $\mathcal C$ is a $\pi$-system.
+    \newline
+    Question: What if $I_j = (a_j, b_j], \ a_j<b_j$?
+    \newline
+    Answer: Then we don't have a $\Pi$-system since we can have empty set as the intersection of two members, and empty set is is not in the class.
+\end{pbox}
+\begin{gbox}{$\Lambda$-System}
+    A class $\mathcal L$ is called a $\Lambda$-system if the following three properties hold: 
+    \begin{enumerate}
+        \item $\Omega \in \mathcal L$.
+        \item If $A,B\in \mathcal L$, $A \subset B$, then $B\setminus A\in\mathcal L$ (closed under proper difference)
+        \item (Closed under limit of increasing sequence): If $\{A_n\}\in\mathcal L$ such that $A_n\uparrow A$, then $\lim A_n = A\in \mathcal L$.
+    \end{enumerate}
+\end{gbox}
+Alternatively, we can define $\Lambda$-system by:
+\begin{itemize}
+    \item Replacing (ii) by (ii)*: $\mathcal L$ is closed under complementation (This is implied by (ii) since we can take $B=\Omega$.)
+    \item and replacing (iii) by (iii)*: closed under countable disjoint union: let $B_i = A_i\setminus A_{i-1}$ then $B_i$ and $A_i$ have the same union.
+\end{itemize}
+\begin{bbox}{Corollary}
+    A class that is both a $\Lambda$-system and a $\Pi$-system is a $\sigma$-field.
+\end{bbox}
+\end{document}

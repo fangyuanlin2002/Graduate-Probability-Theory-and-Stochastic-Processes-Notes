@@ -1,0 +1,31 @@
+\documentclass[../main]{subfiles}
+\begin{document}
+
+\chapter{Probability Theory Review}
+\section{$\sigma$-fields and measure}
+\begin{gbox}{Definitions}
+    \begin{itemize}
+        \item $\Omega$: a set of elements of interest. It's usually called outcome space in probability theory and sample space in statistical theory.
+        \item Let $\mathcal{F}$ be a collection of subsets of a sample space $\Omega$. $\mathcal{F}$ is called a $\sigma$-field iff \begin{enumerate}
+            \item $\emptyset \in f$.
+            \item If $A\in \mathcal{F}$, then $A^C \in \mathcal{F}$.
+            \item If $A_i \in \mathcal{F}$, $i=1,2,\dots$, then $\bigcup A_i \in \mathcal{F}$.
+        \end{enumerate}
+        We call $(\Omega, \mathcal{F})$ a measurable space, and $A\in \mathcal{F}$ a measurable set or an event. 
+        Below are some properties of sigma-field: \begin{enumerate}
+            \item \[
+            \emptyset^C = \Omega \in \mathcal{F}
+            \]
+            \item 
+            \[
+            A_i \in \mathcal{F}, \quad i=1,2,\dots
+            \]
+            \[
+            (\bigcap A_i)^C = \bigcup A_i^C \in F, \quad \bigcap A)i \in \mathcal{F}
+            \]
+            \item The smallest sigma-field is $\{\emptyset, \Omega\}$ and the largest sigma-field is $2^\Omega$.
+        \end{enumerate}
+    \end{itemize}
+\end{gbox}
+
+\end{document}
